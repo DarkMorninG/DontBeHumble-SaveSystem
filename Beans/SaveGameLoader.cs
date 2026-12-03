@@ -32,8 +32,7 @@ namespace DBH.SaveSystem.Beans {
             savables.ForEach(saveAble => saveAble.AfterSaveGameLoad());
             saveListener.ForEach(listener => listener.AfterSaveGameLoad());
             ResourceLoader.LoadAll<ScriptableObject>()
-                .Where(o => o is ISavingListener)
-                .Cast<ISavingListener>()
+                .OfType<ISavingListener>()
                 .ToList()
                 .ForEach(listener => listener.AfterSaveGameLoad());
         }
